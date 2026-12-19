@@ -131,4 +131,4 @@ Si, aug-TZVP-MOLOPT-GTH tier 2, one Noctua 2 node, built from CP2K commits betwe
   `master_f7a13fc_libxsmm_build`) give the same time; the build options are not the cause. The 27 Nov binary gives
   868 s on 19 Dec against 857 s on 27 Nov, so the Noctua 2 nodes after the maintenance are not the cause.
 
-`timing_history/si_slowdown_by_commit.pdf` shows the five steps as bars.
+`timing_history/si_slowdown_by_commit.pdf` shows the five steps as bars. Report (PDF): `report/gw_timing_report_20261219.pdf`.

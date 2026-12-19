@@ -13,7 +13,7 @@ STAGES = [("27 Nov", 868, 197, 54, 85, 304),
           ("3 Dec", 882, 205, 53, 84, 304),
           ("4 Dec\n+ #6734", 892, 203, 53, 100, 304),
           ("4 Dec\n+ #6775", 980, 255, 73, 101, 324),
-          ("18 Dec\nmaster", 973, 262, 64, 105, 330)]
+          ("18 Dec\ncurrent", 973, 262, 64, 105, 330)]
 COLORS = ["#1f77b4", "#ff7f0e", "#2ca02c", "0.75"]
 NAMES = ["d$_{lP}$ grid integration", "$W_0$", "$\\Sigma^\\mathrm{c}$ and QP energies", "rest"]
 

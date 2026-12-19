@@ -1,0 +1,162 @@
+\documentclass[reprint,superscriptaddress,amsmath,amssymb,aps,prb,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+
+\newcommand{\pr}[1]{\href{https://github.com/cp2k/cp2k/pull/#1}{cp2k/cp2k\##1}}
+\newcommand{\prs}[1]{\href{https://github.com/cp2k/cp2k/pull/#1}{\##1}}
+\newcommand{\figdir}{../CP2K_PR7106_RI_RS_GW_benchmark/timing_history}
+\newcommand{\Sigc}{\Sigma^\mathrm{c}}
+
+\begin{document}
+\raggedbottom
+
+\title{RI-RS $G_0W_0$ run times in CP2K from November to December 2026\\ and the origin of the slowdown of the Si benchmark}
+
+\author{Jan Wilhelm}
+\affiliation{Universit\"at Regensburg}
+
+\date{19 December 2026}
+
+\begin{abstract}
+Pull request \pr{7106} improves the parallel performance of RI-RS $GW$ on several nodes; on one node it gives the
+same run times as the current CP2K master within 1\,\% (CdS: 2\,\%). Compared with the pull-request tests of November 2026 on
+the same node counts, TiO$_2$ anatase (aug-SZV-MOLOPT-GTH tier~2, 3 nodes), monoclinic ZrO$_2$
+(aug-SZV-MOLOPT-GTH tier~2), monolayer WSe$_2$ and wurtzite CdS are faster now, while AlN ($+6\,\%$), Si
+($+14\,\%$) and TiO$_2$ rutile ($+4\,\%$) are slower. The Si slowdown comes from two changes that both improve
+the accuracy: \pr{6775}, after which AUTO\_RI reaches the requested RI\_AO\_RATIO (304 $\to$ 324 RI functions,
+$+88$\,s), and, very likely, \pr{6734}, which widens the $\Sigc$ fit for the Nevanlinna continuation
+($+16$\,s in $\Sigc$; this pull request was not run on its own).
+\end{abstract}
+
+\maketitle
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{\figdir/gw_timing_history.pdf}
+\caption{Wall time of RI-RS $G_0W_0$@PBE benchmark runs on Noctua~2 over the date of the run. Black circles:
+the current CP2K master of that day; red squares: pull request, labelled with its number. The node count of
+each case is fixed and given in the panel title; ``aug-TZVP tier~2'' and ``aug-SZV tier~2'' stand for
+aug-TZVP-MOLOPT-GTH tier~2 and aug-SZV-MOLOPT-GTH tier~2. Open square in (a): $GW$ part of the run on 8 Otus
+nodes.}
+\label{fig:history}
+\end{figure*}
+
+\begin{table}[b]
+\caption{Total wall time (s) on the same number of Noctua~2 nodes: earlier run (22--30 November 2026, dates in the text and in Fig.~\ref{fig:history}) and 18/19 December 2026. Two
+numbers: the current CP2K master of that day / pull request (``Now'': \pr{7106}). ``--'': out of memory.}
+\label{tab:compare}
+\begin{ruledtabular}
+\begin{tabular}{lcll}
+Case (earlier run) & Nodes & Earlier & Now \\
+\hline
+AlN (\prs{6715}) & 1 & 4991 / 5034 & 5269 / 5277 \\
+ZrO$_2$ (\prs{6715}) & 1 & 3573 / 3160 & 2881 / 2863 \\
+Si (benchmark$^c$) & 1 & 857 & 976 / 976 \\
+WSe$_2$ (benchmark$^c$) & 1 & 840 & 557 / 558 \\
+CdS (\prs{6703}) & 1 & 7794 (PR) & 4537 / 4436 \\
+Rutile (\prs{6703}) & 2 & 5740 (PR) & 5993 / 5983 \\
+Anatase$^a$ (\prs{6708}) & 3 & 446 / 440 & 399 / 399 \\
+Anatase$^b$ (\prs{6635}) & 8 & 4601 (PR) & -- / -- \\
+\end{tabular}
+\end{ruledtabular}
+\raggedright\footnotesize $^a$ aug-SZV-MOLOPT-GTH tier~2. $^b$ aug-TZVP-MOLOPT-GTH tier~2. $^c$ CPU benchmark on Noctua~2, \url{https://github.com/JWilhelm/CP2K_CPU_benchmarks_Noctua2}.
+\end{table}
+
+\section{Setup}
+
+All calculations are $G_0W_0$@PBE with periodic RI-RS and $k$-points. They ran on Noctua~2 (PC2 Paderborn,
+partition \texttt{normal}, 2$\times$ AMD EPYC 7763, 128 cores and 256\,GB per node) with 16 MPI ranks $\times$ 8
+OpenMP threads per node. The basis sets are aug-TZVP-MOLOPT-GTH tier~2 (AlN, Si, WSe$_2$, CdS, TiO$_2$ rutile,
+TiO$_2$ anatase on 8 nodes) and aug-SZV-MOLOPT-GTH tier~2 (ZrO$_2$, TiO$_2$ anatase on 3 nodes). All times are
+CP2K timers, maximum over the MPI ranks. The current CP2K master and \pr{7106} ran one after the other in the same
+Slurm job on the same nodes. The inputs are those of the earlier runs; only \texttt{\&AUTO\_RI} moved from
+\texttt{\&GW} into \texttt{\&GW\%RI\_RS}, and the WSe$_2$ input no longer sets \texttt{RSKP\_TRANSFORM FFT}.
+
+\section{Run times over the pull requests}
+
+Figure~\ref{fig:history} shows the total wall time of eight benchmark cases over the date of the run, each on a
+fixed number of nodes; Table~\ref{tab:compare} lists the numbers. Since the end of November the run time fell
+for CdS (7794 $\to$ 4436\,s), WSe$_2$ (840 $\to$ 558\,s), ZrO$_2$ (3160 $\to$ 2863\,s) and anatase with
+aug-SZV-MOLOPT-GTH tier~2 (440 $\to$ 399\,s). It rose for Si (857 $\to$ 976\,s), AlN (5034 $\to$ 5277\,s) and
+rutile (5740 $\to$ 5983\,s). In every case the current CP2K master and \pr{7106} agree within 1\,\% on these
+node counts (CdS: 2\,\%), and the $G_0W_0$ gaps of both codes are identical to 1\,meV.
+
+The anatase run with aug-TZVP-MOLOPT-GTH tier~2 on 8 Noctua~2 nodes (input of \pr{6635}, 4601\,s on 22 November)
+ran out of memory in both codes right after $\chi(i\tau)$ (15.8\,GB per MPI rank on nodes with 256\,GB); the
+\texttt{largemem} nodes of Noctua~2 are in maintenance until 20 January 2027. Panel (a) of
+Fig.~\ref{fig:history} therefore shows the $GW$ part of the run on 8 Otus nodes (2528\,s with \pr{7106},
+2582\,s with the current CP2K master).
+
+\section{Where the Si run became slower}
+
+To find the origin of the $+14\,\%$ of Si, CP2K was built from the states of the code between 27 November and
+18 December, and all builds ran on 19 December on one Noctua~2 node with the input of 27 November
+(Table~\ref{tab:si}, Fig.~\ref{fig:si}).
+
+\par\medskip\noindent\begin{minipage}{\columnwidth}\makeatletter\def\@captype{figure}\makeatother
+\includegraphics[width=\columnwidth]{\figdir/si_slowdown_by_commit.pdf}
+\caption{Si, aug-TZVP-MOLOPT-GTH tier~2, one Noctua~2 node: wall time of five states of the code, split into the
+$d_{lP}$ grid integration, $W_0$, $\Sigc$ with the quasiparticle (QP) energies, and the rest. Numbers above the
+bars: total time and number of RI functions. The third bar is the state directly before \pr{6775} (it contains
+\pr{6734}); the last bar is the current CP2K master.}
+\label{fig:si}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\columnwidth}\makeatletter\def\@captype{table}\makeatother
+\caption{Si, aug-TZVP-MOLOPT-GTH tier~2, one Noctua~2 node, all runs on 19 December 2026: total wall time and
+the times of the $d_{lP}$ grid integration, of $W_0$ and of $\Sigc$ (all in s; CP2K timers, maximum over the MPI
+ranks), number $N_\mathrm{RI}$ of automatic RI functions and indirect $G_0W_0$ gap (eV). 18 Dec: the current CP2K master, built
+with LIBXSMM and as for \pr{7106}.}
+\label{tab:si}
+\begin{ruledtabular}
+\begin{tabular}{lcccccc}
+State of the code & Total & $d_{lP}$ & $W_0$ & $\Sigc$ & $N_\mathrm{RI}$ & Gap \\
+\hline
+Binary of 27 Nov & 868 & 197 & 54 & 85 & 304 & 1.151 \\
+3 Dec & 882 & 205 & 53 & 84 & 304 & 1.150 \\
+4 Dec, before \prs{6759} & 891 & 204 & 53 & 100 & 304 & 1.143 \\
+with \prs{6759} & 894 & 205 & 53 & 100 & 304 & 1.143 \\
+before \prs{6775} & 892 & 203 & 53 & 100 & 304 & 1.143 \\
+with \prs{6775} & 980 & 255 & 73 & 101 & 324 & 1.149 \\
+before \prs{6868} & 982 & 258 & 74 & 101 & 324 & 1.152 \\
+with \prs{6868} & 984 & 257 & 74 & 102 & 324 & 1.152 \\
+18 Dec, LIBXSMM & 971 & 262 & 60 & 105 & 324 & 1.155 \\
+18 Dec, as \prs{7106} & 973 & 262 & 64 & 105 & 330 & 1.154 \\
+\end{tabular}
+\end{ruledtabular}
+\end{minipage}\par\medskip
+
+\begin{itemize}
+\item \textbf{\pr{6775}} (``AUTO\_RI: larger reference RI basis so that RI\_AO\_RATIO is reached'') raises the
+number of automatic RI functions from 304 to 324, the requested 3.0 per AO function, and the total time from
+892\,s to 980\,s ($+88$\,s): the $d_{lP}$ grid integration takes 52\,s and $W_0$ 20\,s longer. The gap changes
+from 1.143\,eV to 1.149\,eV.
+\item \textbf{3 $\to$ 4 December:} the $\Sigc$ step takes 16\,s longer (84 $\to$ 100\,s) and the gap changes by
+$-7$\,meV. In this range \pr{6734} (``wider $\Sigc$ fit and wide root check for the Nevanlinna continuation'')
+is the only change of the analytic continuation. It was not run on its own, so this assignment is very likely
+but not measured.
+\item \textbf{Build options are not the cause:} two builds of the current CP2K master (the build of \pr{7106}
+and one with LIBXSMM and Spack libint) give 973\,s and 971\,s.
+\item \textbf{The Noctua~2 nodes after the maintenance are not the cause:} the binary of 27 November gives
+868\,s on 19 December against 857\,s on 27 November.
+\end{itemize}
+
+Both changes are accuracy changes: with them the Si run uses the RI basis size the input asks for and a wider
+fit of $\Sigc$.
+
+\section{Open points}
+
+\begin{itemize}
+\item AlN keeps 648 RI functions but is 6\,\% slower than on 30 November. A probable reason is a different
+choice of RI functions from the larger reference pool of \pr{6775}; this was not measured (1.5\,h per run).
+\item TiO$_2$ anatase with aug-TZVP-MOLOPT-GTH tier~2 on 8 Noctua~2 nodes needs the \texttt{largemem} nodes
+(in maintenance until 20 January 2027); so far only the Otus run exists for \pr{7106}.
+\end{itemize}
+
+\section{Data availability}
+
+All inputs, outputs, job scripts, the table of all test cases and the plot scripts are in
+\url{https://github.com/JWilhelm/CP2K_PR7106_RI_RS_GW_benchmark}.
+
+\end{document}
