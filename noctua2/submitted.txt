@@ -1,0 +1,31 @@
+Si_aug-TZ2 1n 35691191
+AlN_aug-TZ2 1n 35691192
+CdS_wurtzite_GTH_q20_q6_aug-TZ2 1n 35691193
+ZrO2_monoclinic_aug-SZ2 1n 35691194
+TiO2_anatase_aug-SZ2 1n 35691195
+WSe2_monolayer_aug-TZ2 1n 35691196
+TiO2_rutile_aug-TZ2 2n 35691197
+Si_aug-TZ2 4n 35691198
+AlN_aug-TZ2 4n 35691199
+CdS_wurtzite_GTH_q20_q6_aug-TZ2 4n 35691200
+ZrO2_monoclinic_aug-SZ2 4n 35691201
+TiO2_anatase_aug-SZ2 4n 35691202
+WSe2_monolayer_aug-TZ2 4n 35691203
+TiO2_rutile_aug-TZ2 4n 35691204
+Si_aug-TZ2 1n 35693110 (resubmit, AUTO_RI moved into RI_RS)
+AlN_aug-TZ2 1n 35693111 (resubmit, AUTO_RI moved into RI_RS)
+CdS_wurtzite_GTH_q20_q6_aug-TZ2 1n 35693112 (resubmit, AUTO_RI moved into RI_RS)
+ZrO2_monoclinic_aug-SZ2 1n 35693113 (resubmit, AUTO_RI moved into RI_RS)
+TiO2_anatase_aug-SZ2 1n 35693114 (resubmit, AUTO_RI moved into RI_RS)
+WSe2_monolayer_aug-TZ2 1n 35693115 (resubmit, AUTO_RI moved into RI_RS)
+CdS_wurtzite_GTH_q20_q6_aug-TZ2 4n 35693951 (rerun from converged SCF restart: PR run of 35691200 SCF not converged in 500 steps, master 286)
+CdS_wurtzite_GTH_q20_q6_aug-TZ2 1n 35694553 (restart + EPS_SCF 1e-6: from the converged density the SCF stays at 1e-6..3e-6 for 220 steps, energy constant to 1e-9 Ha)
+C_diamond_k6_analytic_dlP 1n 35695775 (PR-text case: diamond 6x6x6, analytic d_lP, 16 time points; login-node try stopped: 138722 d_lP blocks per serial rank)
+C_diamond_k6_analytic_dlP 4n 35695776
+C_diamond_k6 1n 35696791 (default numerical d_lP; analytic d_lP did 54 of 17341 blocks per rank in 77 min on 4 nodes)
+C_diamond_k6 4n 35696792 (default numerical d_lP; analytic d_lP did 54 of 17341 blocks per rank in 77 min on 4 nodes)
+C_diamond_DZVP_k6 1n 128x1 35697548 (memory-limited test: 2 GB per rank)
+Si_aug-TZ2 1n 128x1 35697549 (memory-limited test: 2 GB per rank)
+TiO2_anatase_aug-SZ2_input_pr6708 3n master+pr 35709106 (input of PR 6708, comparison with 14 Nov / 29 Nov)
+TiO2_anatase_aug-TZ2_input_pr6635 8n master 35709182 (normal nodes; largemem jobs 35709104/5 cancelled: all largemem nodes in maintenance until 20 Jan)
+TiO2_anatase_aug-TZ2_input_pr6635 8n pr 35709183

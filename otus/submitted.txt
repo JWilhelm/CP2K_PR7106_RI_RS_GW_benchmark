@@ -1,0 +1,10 @@
+TiO2_anatase_aug-TZ2 4n sbatch: WARNING: Amount of memory not explicitly requested.
+sbatch: WARNING: Setting memory per node to 730000.0 MiB which is the total usable memory of a node in partition normal.
+sbatch: WARNING: To set memory per node explicitly use --mem MEM, where MEM is for example 2G to request 2 GiB per node.
+4939761 hpc-prf-metdyn
+TiO2_anatase_aug-TZ2 8n sbatch: WARNING: Amount of memory not explicitly requested.
+sbatch: WARNING: Setting memory per node to 730000.0 MiB which is the total usable memory of a node in partition normal.
+sbatch: WARNING: To set memory per node explicitly use --mem MEM, where MEM is for example 2G to request 2 GiB per node.
+4939762 hpc-prf-metdyn
+TiO2_anatase_aug-TZ2 4n 4941695 metdyn largemem (resubmit after set -u failure of 4939761)
+TiO2_anatase_aug-TZ2 8n 4941696 metdyn normal (replaces 4939762)

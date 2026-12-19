@@ -1,0 +1,2 @@
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-19T07:24:30.742] error: *** STEP 35696792.0 ON n2cn0201 CANCELLED AT 2026-12-19T07:24:30 DUE to SIGNAL Terminated ***

@@ -1,0 +1,8 @@
+[2026-12-19T01:01:34.905] error: *** STEP 35691200.1 ON n2cn0396 CANCELLED AT 2026-12-19T01:01:34 DUE TO TASK FAILURE ***
+srun: error: n2cn0396: task 0: Exited with exit code 1
+srun: Terminating StepId=35691200.1
+srun: error: n2cn0396: tasks 1-15: Terminated
+srun: error: n2cn0408: tasks 16-31: Terminated
+srun: error: n2cn0431: tasks 48-63: Terminated
+srun: error: n2cn0414: tasks 32-47: Terminated
+srun: Force Terminated StepId=35691200.1

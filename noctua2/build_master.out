@@ -1,0 +1,11 @@
+Fri Dec 18 06:28:40 PM CET 2026
+n2login5
+f7a13fc FFT: fix FFTW wisdom path/status checks and merge MPI wisdom in C (#7090)
+	libdbcsr.so.2.10 => /opt/software/pc2/SPACK/spack/opt/spack/linux-zen3/dbcsr-2.10.0-pccg3sb2vobymsktjlzkq4xs6afvmstw/lib64/libdbcsr.so.2.10 (0x00007fc6ffe6d000)
+	libint2_f.so.3 => /scratch/hpc-prf-dyncrys/eprop2d1_Jan/54_Claude/gw_p43_rpa_rirs_small_cell_full_kp/0000_build_noctua_f2/libint_l7/install/lib/libint2_f.so.3 (0x00007fc709e39000)
+	libint2.so.3 => /scratch/hpc-prf-dyncrys/eprop2d1_Jan/54_Claude/gw_p43_rpa_rirs_small_cell_full_kp/0000_build_noctua_f2/libint_l7/install/lib/libint2.so.3 (0x00007fc700508000)
+	libsymspg.so.2 => /opt/software/pc2/SPACK/spack/opt/spack/linux-zen3/spglib-2.1.0-pgi63e6zyx3ygwclmzrcwznbeklxooc7/lib64/libsymspg.so.2 (0x00007fc70b79f000)
+	libxcf03.so.15 => /opt/software/pc2/SPACK/spack/opt/spack/linux-zen3/libxc-7.1.2-blvek6q64thlh334bczaedil5wqw22ki/lib64/libxcf03.so.15 (0x00007fc70b795000)
+	libxc.so.15 => /opt/software/pc2/SPACK/spack/opt/spack/linux-zen3/libxc-7.1.2-blvek6q64thlh334bczaedil5wqw22ki/lib64/libxc.so.15 (0x00007fc709e4e000)
+Fri Dec 18 06:35:03 PM CET 2026
+CLAUDE_BUILD_OK
