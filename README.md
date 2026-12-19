@@ -85,3 +85,9 @@ cp2k/cp2k#6708 (aug-SZV-MOLOPT-GTH tier 2, 3 nodes) are in `noctua2/cases/TiO2_a
 
 SCF restart files (`*-RESTART.kp`, 0.2-1.2 GB each), band structure files (`bandstructure_*`), the CP2K source
 trees and binaries.
+
+## Timings over the pull requests of Nov/Dec 2026
+
+`timing_history/gw_timing_history.pdf` (script `timing_history/plot_gw_timing_history.py`) shows the wall times of
+the table above over the date of the run. Panels (a) and (b) will get the 19 Dec runs with the inputs of
+cp2k/cp2k#6635 and cp2k/cp2k#6708 when they have finished; until then panel (a) shows the GW part of the Otus run.
