@@ -29,3 +29,10 @@ Si_aug-TZ2 1n 128x1 35697549 (memory-limited test: 2 GB per rank)
 TiO2_anatase_aug-SZ2_input_pr6708 3n master+pr 35709106 (input of PR 6708, comparison with 14 Nov / 29 Nov)
 TiO2_anatase_aug-TZ2_input_pr6635 8n master 35709182 (normal nodes; largemem jobs 35709104/5 cancelled: all largemem nodes in maintenance until 20 Jan)
 TiO2_anatase_aug-TZ2_input_pr6635 8n pr 35709183
+Si_aug-TZ2 1n_builds old_build_27nov_300c0a4 + master_f7a13fc_pr7106_build 35711120 (slowdown search: build options vs code)
+Si_aug-TZ2 1n_builds master_f7a13fc_libxsmm_build 35711222
+Si_aug-TZ2_input_before_pr6992 1n_builds old_build_27nov_300c0a4 35711483 (AUTO_RI in GW, as on 27 Nov)
+Si_aug-TZ2_input_before_pr6992 1n_builds before_6759 + with_6759 35711722
+Si_aug-TZ2_input_before_pr6992 1n_builds before_6868 + with_6868 35711850
+Si_aug-TZ2_input_before_pr6992 1n_builds before_6775 + with_6775 35712625
+Si_aug-TZ2_input_before_pr6992 1n_builds 3dec_3d5d2e53f7 35712627 (small step 27 Nov - 4 Dec)

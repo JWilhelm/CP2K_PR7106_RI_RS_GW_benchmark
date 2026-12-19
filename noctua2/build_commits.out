@@ -1,0 +1,8 @@
+06173216cf 2026-12-04 RI-RS GW for molecules: pseudo-inverse of the RI metric with relative cut 1E-8 (#6763)
+CLAUDE_BUILD_OK
+fe4770ad80 2026-12-04 AO: radius criterion for the sum of polynomial terms (#6759)
+CLAUDE_BUILD_OK
+69028383f9 2026-12-09 Remove copies (#6847)
+CLAUDE_BUILD_OK
+8461c4843f 2026-12-09 RI-RS k-points: d_lP cutoff from the most diffuse AO of all kinds (#6868)
+CLAUDE_BUILD_OK

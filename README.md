@@ -40,6 +40,8 @@ Gap: G0W0 indirect band gap. "–": the run did not finish (see the run folder n
 | noctua2 | `Si_aug-TZ2` | 4n | 619 / 635 | 380 / 378 | 1.154 / 1.154 |
 | noctua2 | `TiO2_anatase_aug-SZ2` | 1n | 3838 / 3840 | 3687 / 3689 | 3.085 / 3.085 |
 | noctua2 | `TiO2_anatase_aug-SZ2` | 4n | 1483 / 1480 | 1279 / 1272 | 3.085 / 3.085 |
+| noctua2 | `TiO2_anatase_aug-SZ2_input_pr6708` | 3n | 399 / 399 | 378 / 379 | 3.095 / 3.095 |
+| noctua2 | `TiO2_anatase_aug-TZ2_input_pr6635` | 8n | – / – | – / – | – / – |
 | noctua2 | `TiO2_rutile_aug-TZ2` | 2n | 5993 / 5983 | 5460 / 5450 | 3.406 / 3.406 |
 | noctua2 | `TiO2_rutile_aug-TZ2` | 4n | 3820 / 3808 | 3311 / 3305 | 3.406 / 3.406 |
 | noctua2 | `WSe2_monolayer_aug-TZ2` | 1n | 557 / 558 | 506 / 507 | 1.963 / 1.963 |
@@ -77,9 +79,17 @@ Earlier timings of the same inputs on the same number of Noctua 2 nodes (16 MPI 
 The inputs are the same as in the earlier runs; only `&AUTO_RI` moved from `&GW` into `&GW%RI_RS`
 (`input.orig_auto_ri_in_gw` is the earlier form), and the WSe₂ input no longer sets `RSKP_TRANSFORM FFT`.
 
-Runs with the inputs of the TiO₂ anatase tests of cp2k/cp2k#6635 (aug-TZVP-MOLOPT-GTH tier 2, 8 nodes) and
-cp2k/cp2k#6708 (aug-SZV-MOLOPT-GTH tier 2, 3 nodes) are in `noctua2/cases/TiO2_anatase_aug-TZ2_input_pr6635` and
-`noctua2/cases/TiO2_anatase_aug-SZ2_input_pr6708` (`noctua2/run_codes.sbatch`).
+TiO₂ anatase with the inputs of the earlier anatase tests, run on 19 Dec 2026:
+
+| Case | Nodes | Earlier run | Earlier total time (s) | Total time (s), master / PR 7106 |
+|---|---|---|---|---|
+| `TiO2_anatase_aug-SZ2_input_pr6708` | 3 | [cp2k/cp2k#6708](https://github.com/cp2k/cp2k/pull/6708), 29 Nov 2026, master / PR | 446 / 440 | 399 / 399 |
+| `TiO2_anatase_aug-TZ2_input_pr6635` | 8 | [cp2k/cp2k#6635](https://github.com/cp2k/cp2k/pull/6635), Nov 2026, PR | 4600 | – / – |
+
+`TiO2_anatase_aug-TZ2_input_pr6635` on 8 Noctua 2 nodes of the partition `normal` (256 GB per node) ran out of memory
+in both codes right after χ(iτ) (Slurm state `OUT_OF_MEMORY`, 15.8 GB per MPI rank, CP2K warns "the step after
+χ(iτ) may exceed the available memory"); all `largemem` nodes of Noctua 2 are in maintenance until 20 Jan 2027. The
+same input on 8 Otus nodes is in the table of all test cases (`otus`, `TiO2_anatase_aug-TZ2`, `8n`).
 
 ## Not in this repository
 
@@ -89,5 +99,36 @@ trees and binaries.
 ## Timings over the pull requests of Nov/Dec 2026
 
 `timing_history/gw_timing_history.pdf` (script `timing_history/plot_gw_timing_history.py`) shows the wall times of
-the table above over the date of the run. Panels (a) and (b) will get the 19 Dec runs with the inputs of
-cp2k/cp2k#6635 and cp2k/cp2k#6708 when they have finished; until then panel (a) shows the GW part of the Otus run.
+the tables above over the date of the run. Panel (a) shows the GW part of the Otus run for this pull request
+(see above for the Noctua 2 run).
+
+## Where the Si run became slower (27 Nov → 18 Dec 2026)
+
+Si, aug-TZVP-MOLOPT-GTH tier 2, one Noctua 2 node, built from CP2K commits between 27 Nov and 18 Dec and all run on
+19 Dec 2026 with the input of 27 Nov (`noctua2/cases/Si_aug-TZ2_input_before_pr6992`, `&AUTO_RI` in `&GW`; script
+`noctua2/run_builds.sbatch`, builds with `noctua2/build_commits.sh`). Times are CP2K timers, maximum over MPI ranks.
+
+| Case | Build (commit) | Total time (s) | d_lP integration (s) | W0 (s) | Sigma_c (s) | RI functions | G0W0 gap (eV) |
+|---|---|---|---|---|---|---|---|
+| `Si_aug-TZ2` | master_f7a13fc_libxsmm_build | 971 | 262 | 60 | 105 | 324 | 1.155 |
+| `Si_aug-TZ2` | master_f7a13fc_pr7106_build | 973 | 262 | 64 | 105 | 330 | 1.154 |
+| `Si_aug-TZ2_input_before_pr6992` | 3dec_3d5d2e53f7 | 882 | 205 | 53 | 84 | 304 | 1.150 |
+| `Si_aug-TZ2_input_before_pr6992` | before_6759_06173216cf | 891 | 204 | 53 | 100 | 304 | 1.143 |
+| `Si_aug-TZ2_input_before_pr6992` | before_6775_8c076d70b8 | 892 | 203 | 53 | 100 | 304 | 1.143 |
+| `Si_aug-TZ2_input_before_pr6992` | before_6868_69028383f9 | 982 | 258 | 74 | 101 | 324 | 1.152 |
+| `Si_aug-TZ2_input_before_pr6992` | old_build_27nov_300c0a4 | 868 | 197 | 54 | 85 | 304 | 1.151 |
+| `Si_aug-TZ2_input_before_pr6992` | with_6759_fe4770ad80 | 894 | 205 | 53 | 100 | 304 | 1.143 |
+| `Si_aug-TZ2_input_before_pr6992` | with_6775_9869f1c745 | 980 | 255 | 73 | 101 | 324 | 1.149 |
+| `Si_aug-TZ2_input_before_pr6992` | with_6868_8461c4843f | 984 | 257 | 74 | 102 | 324 | 1.152 |
+
+- [cp2k/cp2k#6775](https://github.com/cp2k/cp2k/pull/6775) ("AUTO_RI: larger reference RI basis so that
+  RI_AO_RATIO is reached") raises the number of automatic RI functions from 304 to 324 (the requested 3.0 per AO
+  function) and the total time from 892 s to 980 s: the d_lP grid integration takes 52 s and W0 20 s longer.
+- Between 3 Dec and 4 Dec the Σ^c step takes 16 s longer and the gap changes by 7 meV; in this range
+  [cp2k/cp2k#6734](https://github.com/cp2k/cp2k/pull/6734) ("wider Σ^c fit and wide root check for the Nevanlinna
+  continuation") is the only change of the analytic continuation. This commit was not run on its own.
+- Two builds of the current master (the build of this pull request and one with LIBXSMM and Spack libint, folder
+  `master_f7a13fc_libxsmm_build`) give the same time; the build options are not the cause. The 27 Nov binary gives
+  868 s on 19 Dec against 857 s on 27 Nov, so the Noctua 2 nodes after the maintenance are not the cause.
+
+`timing_history/si_slowdown_by_commit.pdf` shows the five steps as bars.

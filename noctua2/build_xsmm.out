@@ -1,0 +1,4 @@
+Sat Dec 19 07:47:06 PM CET 2026
+f7a13fc 2026-12-18 FFT: fix FFTW wisdom path/status checks and merge MPI wisdom in C (#7090)
+Sat Dec 19 07:53:37 PM CET 2026
+CLAUDE_BUILD_OK

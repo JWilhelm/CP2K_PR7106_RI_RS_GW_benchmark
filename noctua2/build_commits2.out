@@ -1,0 +1,8 @@
+3d5d2e53f7 2026-12-03 Add smearing term -TS to the first SCF step after a restart (#6749)
+CLAUDE_BUILD_OK
+9abfb00051 2026-12-11 RI-RS RPA with k-points: forces and stress tensor (#6883)
+CLAUDE_BUILD_OK
+27581a25b7 2026-12-15 Fix over-screening of four-center ADMM-HFX derivatives with k-points (#6997)
+CLAUDE_BUILD_OK
+fbd46404c1 2026-12-17 RI-RS: distribute the grid optimisation over the MPI ranks (#7041)
+CLAUDE_BUILD_OK

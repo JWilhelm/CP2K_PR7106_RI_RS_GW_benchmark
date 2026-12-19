@@ -1,0 +1,21 @@
+[2026-12-19T22:58:25.258] error: Detected 1 oom_kill event in StepId=35709182.0. Some of the step tasks have been OOM Killed.
+srun: error: n2cn0449: task 49: Out Of Memory
+srun: Terminating StepId=35709182.0
+[2026-12-19T22:58:25.447] error: Detected 1 oom_kill event in StepId=35709182.0. Some of the step tasks have been OOM Killed.
+[2026-12-19T22:58:25.590] error: Detected 1 oom_kill event in StepId=35709182.0. Some of the step tasks have been OOM Killed.
+[2026-12-19T22:58:25.632] error: Detected 2 oom_kill events in StepId=35709182.0. Some of the step tasks have been OOM Killed.
+[2026-12-19T22:58:25.726] error: Detected 1 oom_kill event in StepId=35709182.0. Some of the step tasks have been OOM Killed.
+[2026-12-19T22:58:26.240] error:  mpi/pmix_v4: _errhandler: n2cn0449 [3]: pmixp_client_v2.c:225: Error handler invoked: status = -61, source = [slurm.pmix.35709182.0:49]
+[2026-12-19T22:58:26.297] error:  mpi/pmix_v4: _errhandler: n2cn0277 [1]: pmixp_client_v2.c:225: Error handler invoked: status = -61, source = [slurm.pmix.35709182.0:19]
+[2026-12-19T22:58:26.542] error:  mpi/pmix_v4: _errhandler: n2cn0465 [4]: pmixp_client_v2.c:225: Error handler invoked: status = -61, source = [slurm.pmix.35709182.0:64]
+[2026-12-19T22:58:26.608] error:  mpi/pmix_v4: _errhandler: n2cn0243 [0]: pmixp_client_v2.c:225: Error handler invoked: status = -61, source = [slurm.pmix.35709182.0:4]
+[2026-12-19T22:58:26.674] error: *** STEP 35709182.0 ON n2cn0243 CANCELLED AT 2026-12-19T22:58:26 DUE TO TASK FAILURE ***
+[2026-12-19T22:58:26.674] error: *** STEP 35709182.0 ON n2cn0243 CANCELLED AT 2026-12-19T22:58:26 DUE TO TASK FAILURE ***
+[2026-12-19T22:58:26.702] error:  mpi/pmix_v4: _errhandler: n2cn0769 [5]: pmixp_client_v2.c:225: Error handler invoked: status = -61, source = [slurm.pmix.35709182.0:87]
+srun: error: n2cn0796: tasks 112,115,122-123: Terminated
+srun: error: n2cn0772: tasks 106-107,110: Terminated
+srun: error: n2cn0315: tasks 32,34-35,37,42-43,46-47: Terminated
+srun: error: n2cn0796: tasks 113-114,116-121,124-127: Terminated
+srun: error: n2cn0772: tasks 96-105,108-109,111: Terminated
+srun: error: n2cn0315: tasks 33,36,38-41,44-45: Terminated
+srun: Force Terminated StepId=35709182.0
