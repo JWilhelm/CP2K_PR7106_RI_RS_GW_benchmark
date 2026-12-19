@@ -84,7 +84,7 @@ TiO₂ anatase with the inputs of the earlier anatase tests, run on 19 Dec 2026:
 | Case | Nodes | Earlier run | Earlier total time (s) | Total time (s), master / PR 7106 |
 |---|---|---|---|---|
 | `TiO2_anatase_aug-SZ2_input_pr6708` | 3 | [cp2k/cp2k#6708](https://github.com/cp2k/cp2k/pull/6708), 29 Nov 2026, master / PR | 446 / 440 | 399 / 399 |
-| `TiO2_anatase_aug-TZ2_input_pr6635` | 8 | [cp2k/cp2k#6635](https://github.com/cp2k/cp2k/pull/6635), Nov 2026, PR | 4600 | – / – |
+| `TiO2_anatase_aug-TZ2_input_pr6635` | 8 | [cp2k/cp2k#6635](https://github.com/cp2k/cp2k/pull/6635), 22 Nov 2026, PR | 4601 | – / – |
 
 `TiO2_anatase_aug-TZ2_input_pr6635` on 8 Noctua 2 nodes of the partition `normal` (256 GB per node) ran out of memory
 in both codes right after χ(iτ) (Slurm state `OUT_OF_MEMORY`, 15.8 GB per MPI rank, CP2K warns "the step after
